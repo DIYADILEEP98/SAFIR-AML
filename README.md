@@ -4,15 +4,17 @@
 
 [Research poster](docs/poster.pdf) · [Model comparison](results/models.csv) · [Research notes](docs/study.md) · [Python pipeline](research/pipeline.py)
 
-How can we catch more fraud without overwhelming reviewers with false alarms? We built SAFIR-AML to compare each transaction with the user’s past behaviour and look for connections through shared devices and recipients. We combine predictions from several models, then record the evidence behind each recommendation to **allow**, **review** or **block** a transaction.
+I developed **SAFIR-AML** for my thesis at the University of Wollongong in Dubai. I wanted to understand how a fraud detection system could catch suspicious transactions while keeping false alarms manageable for reviewers.
+
+I used transaction histories to identify changes in user behaviour and graph features to trace connections through shared devices and recipients. I combined predictions from several models and designed a decision layer that records the evidence behind each recommendation to **allow**, **review** or **block** a transaction.
 
 **Diya Dileep Ellikkottil** · University of Wollongong in Dubai · Supervised by Abeer Alkhouly
 
 ![Eight models ranked by F1, alongside a comparison of five feature sets](docs/comparison.png)
 
-## What we found
+## What I found
 
-We evaluated SAFIR-AML on **100,000 synthetic transactions**, including 5,000 labelled fraud cases. We reserved the first 70% for training, the next 15% for validation and the last 15% for testing, in chronological order. We compared the models on the same subset of test transactions.
+I evaluated SAFIR-AML on **100,000 synthetic transactions**, including 5,000 labelled fraud cases. I reserved the first 70% for training, the next 15% for validation and the last 15% for testing, in chronological order. I compared the models on the same subset of test transactions.
 
 | Model | Precision | Recall | F1 | PR-AUC |
 |---|---:|---:|---:|---:|
@@ -23,7 +25,7 @@ We evaluated SAFIR-AML on **100,000 synthetic transactions**, including 5,000 la
 
 **Precision and recall tell different stories.** CatBoost caught the largest share of fraud cases in this comparison. SAFIR raised precision, reducing the share of false alarms among flagged transactions. Its F1 advantage over average fusion was only 0.0013. These point estimates alone cannot establish a statistically significant advantage.
 
-**The strongest individual feature gain came from transaction graphs.** In a separate [ablation study](results/ablation.csv), adding graph features to the base inputs raised PR-AUC from 0.6431 to 0.9324. Combining all feature groups reached 0.9435.
+**The strongest individual feature gain came from transaction graphs.** In a separate [ablation study](results/ablation.csv), I found that adding graph features to the base inputs raised PR-AUC from 0.6431 to 0.9324. Combining all feature groups reached 0.9435.
 
 ## Explore in a minute
 
@@ -35,7 +37,7 @@ To check the tables, dashboard and Python syntax with the standard library, run 
 python -m unittest discover -s tests -v
 ```
 
-## How we built SAFIR-AML
+## How I built SAFIR-AML
 
 | Stage | Engineering question | Implementation |
 |---|---|---|
