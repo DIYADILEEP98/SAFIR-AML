@@ -1,0 +1,7 @@
+Candidate,Threshold,Test Precision,Test Recall,Test F1,Test PR-AUC,Test ROC-AUC
+Meta Tuned Champion,0.9240,0.9177,0.8258,0.8693,0.9459,0.9955
+Average Fusion Tuned,0.5058,0.9111,0.8299,0.8686,0.9447,0.9949
+CatBoost Tuned,0.8772,0.9020,0.8203,0.8592,0.9450,0.9955
+XGBoost Tuned,0.2453,0.8385,0.8615,0.8498,0.9220,0.9919
+Federated Tuned,0.3932,0.9294,0.7764,0.8460,0.9134,0.9788
+Hybrid Temporal Tuned,0.8485,0.8000,0.3512,0.4881,0.6762,0.9672

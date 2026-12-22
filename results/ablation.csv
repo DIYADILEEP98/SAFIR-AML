@@ -1,0 +1,6 @@
+Feature Configuration,PR-AUC
+Base features only,0.6431
+Base + PBML,0.7832
+Base + Graph features,0.9324
+Base + Family/Channel context,0.9024
+Full SAFIR feature stack,0.9435

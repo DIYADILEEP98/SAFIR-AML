@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAFIR-AML | Model comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091629;color:#f1f6ff;font:16px/1.5 system-ui}main{max-width:1150px;margin:auto;padding:36px 5%}header,section,.row{display:flex;align-items:center;gap:18px;justify-content:space-between}header{font-size:14px;border-bottom:1px solid #29425c;padding-bottom:20px;letter-spacing:1px}b,a,strong{color:#54e6c5}h1{font-size:clamp(29px,4vw,45px);letter-spacing:-1.2px;margin:22px 0 6px;line-height:1.2}p,small{color:#b4c6da}p{margin:8px 0 20px}article,select{background:#11263e;border:1px solid #28455f;border-radius:12px;padding:18px}article{flex:1}strong{display:block;font-size:32px}select{font:inherit;color:white;padding:10px;max-width:100%}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-top:20px}h2{font-size:18px;margin:0 0 12px}button{color:inherit;background:transparent;border:0;display:grid;grid-template-columns:43% 1fr 56px;gap:10px;width:100%;align-items:center;text-align:left;font:14px system-ui;padding:10px 3px;cursor:pointer}button:hover,button[aria-pressed=true]{color:#54e6c5}i{background:#29455f;border-radius:5px}em{display:block;background:#7eaef8;border-radius:5px;height:10px}button[aria-pressed=true] em{background:#54e6c5}.row{font-size:14px;padding:8px 0;border-bottom:1px solid #29425c}footer{margin-top:18px;font-size:13px;color:#b4c6da}@media(max-width:740px){.grid{display:block}section{display:grid;grid-template-columns:1fr 1fr;gap:8px}article{margin-top:8px;padding:12px}strong{font-size:24px}header{font-size:11px}}
+</style>
+<main><header><b>SAFIR-AML &nbsp; / &nbsp; RESEARCH</b><span>100,000 synthetic transactions</span><a href="poster.pdf">Poster ↗</a></header>
+<h1>Which model catches more fraud?</h1>
+<p>Explore the trade-off between finding fraud and flagging legitimate transactions. Select any model to see its reported scores.</p>
+<section id="cards" aria-live="polite"></section>
+<div class="grid"><article><div class="row"><h2>Aligned test results</h2><select aria-label="Rank models by metric" id="metric"></select></div><div id="ranking"></div><small>Bars use a fixed scale from 0 to 1.</small></article>
+<article><h2>What changes with graph features?</h2><p>Adding graph features to the base model raised PR-AUC by <b>0.2893</b>, the largest gain among the individual feature groups tested.</p><div id="features"></div><p>These feature experiments used a separate comparison from the model ranking.</p></article></div>
+<footer>Diya Dileep Ellikkottil · University of Wollongong in Dubai · Reported research results, no live predictions. The fraud metrics measure synthetic labels only.</footer></main>
+<script>
+const data={"models": [["Model", "Accuracy", "Precision", "Recall", "F1-score", "ROC-AUC", "PR-AUC"], ["XGBoost", "0.9853", "0.9650", "0.7558", "0.8477", "0.9919", "0.9220"], ["CatBoost", "0.9670", "0.6280", "0.9588", "0.7590", "0.9955", "0.9450"], ["Federated Model", "0.9845", "0.9377", "0.7641", "0.8420", "0.9788", "0.9134"], ["Hybrid TCN-BiGRU-Attention", "0.9598", "0.6506", "0.5569", "0.6001", "0.9672", "0.6762"], ["Average Fusion", "0.9862", "0.9048", "0.8340", "0.8680", "0.9949", "0.9447"], ["Meta Balanced", "0.9836", "0.8193", "0.8957", "0.8558", "0.9955", "0.9459"], ["Meta Harm-Minimized", "0.9705", "0.6575", "0.9506", "0.7773", "0.9955", "0.9459"], ["Validation-Selected SAFIR Champion", "0.9865", "0.9177", "0.8258", "0.8693", "0.9955", "0.9459"]], "thresholds": [["Candidate", "Threshold", "Test Precision", "Test Recall", "Test F1", "Test PR-AUC", "Test ROC-AUC"], ["Meta Tuned Champion", "0.9240", "0.9177", "0.8258", "0.8693", "0.9459", "0.9955"], ["Average Fusion Tuned", "0.5058", "0.9111", "0.8299", "0.8686", "0.9447", "0.9949"], ["CatBoost Tuned", "0.8772", "0.9020", "0.8203", "0.8592", "0.9450", "0.9955"], ["XGBoost Tuned", "0.2453", "0.8385", "0.8615", "0.8498", "0.9220", "0.9919"], ["Federated Tuned", "0.3932", "0.9294", "0.7764", "0.8460", "0.9134", "0.9788"], ["Hybrid Temporal Tuned", "0.8485", "0.8000", "0.3512", "0.4881", "0.6762", "0.9672"]], "ablation": [["Feature Configuration", "PR-AUC"], ["Base features only", "0.6431"], ["Base + PBML", "0.7832"], ["Base + Graph features", "0.9324"], ["Base + Family/Channel context", "0.9024"], ["Full SAFIR feature stack", "0.9435"]], "uncertainty": [["Group", "Count", "Fraud Rate", "Avg. Fraud Prob.", "Predicted Fraud Rate", "Avg. Interval Width"], ["Certain", "12,277", "0.0023", "0.0374", "0.0000", "0.2096"], ["Uncertain", "1,165", "0.6017", "0.8966", "0.6841", "0.2689"]]};
+const [labels,...models]=data.models;
+const el=id=>document.getElementById(id);
+const metric=el('metric');
+let selected=models.at(-1);
+for(let i=1;i<labels.length;i++)metric.add(new Option(labels[i],i));
+metric.value='4';
+function display(){
+const index=Number(metric.value);
+el('cards').innerHTML=[2,3,4,6].map(i=>'<article>'+labels[i]+'<strong>'+selected[i]+'</strong></article>').join('');
+el('ranking').replaceChildren();
+for(const m of [...models].sort((a,b)=>b[index]-a[index])){
+const button=document.createElement('button');
+button.setAttribute('aria-pressed',m===selected);
+button.innerHTML='<span>'+m[0].replace('Validation-Selected SAFIR Champion','SAFIR · selected')+'</span><i><em style="width:'+100*m[index]+'%"></em></i>'+m[index];
+button.onclick=()=>{selected=m;display();el('ranking').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+el('ranking').append(button);
+}}
+metric.onchange=display;display();
+el('features').innerHTML=data.ablation.slice(1).map(([k,v])=>'<div class="row">'+k+'<b>'+v+'</b></div>').join('');
+</script></html>
